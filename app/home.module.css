@@ -1,0 +1,130 @@
+.hero { position: relative; padding: 84px var(--gutter) 110px; }
+.hero h1 { font-size: min(68px, 4.7vw); letter-spacing: -0.015em; }
+
+/* The word stands behind the books, its lower part hidden by them. */
+.shelf { margin-top: 70px; }
+/* Fixed text length: always runs edge to edge of the screen. */
+.watermark { position: absolute; left: 0; width: 100%; height: auto; overflow: visible; font-size: 366px; fill: var(--mist-light); opacity: 0.8; transform: translateY(-34px); user-select: none; pointer-events: none; }
+
+/* Five phases: each cover sits further in shadow until only the dot is left. */
+.phases { --moon: min(228px, 15.8vw); display: flex; align-items: flex-start; justify-content: space-between; position: relative; padding-top: 11.5vw; }
+.phases a { display: block; width: var(--moon); text-align: center; text-decoration: none; }
+.moon { display: block; position: relative; width: var(--moon); height: var(--moon); border-radius: 50%; overflow: hidden; background: var(--coal); isolation: isolate; transition: transform 0.4s ease-out; }
+.moon img { position: absolute; max-width: none; }
+.moon::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--coal); transform: translateX(var(--shadow)); transition: transform 0.6s ease-out; }
+.newMoon::before { content: ""; position: absolute; z-index: 2; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--chalk); }
+.phases a:hover .moon { transform: translateY(-6px); }
+.phases a:hover .moon:not(.newMoon)::after { transform: translateX(101%); }
+.phases a:active .moon { transform: none; }
+.phases b { display: inline-block; margin-top: 24px; font-weight: 300; font-size: 26px; line-height: 1.2; }
+.phases a:hover b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+.phases small { display: block; margin-top: 6px; font-size: 18px; color: var(--slate); }
+
+.flow { position: relative; }
+.flow h2 { font-size: 76px; letter-spacing: -0.01em; }
+.thread { position: absolute; left: 50%; top: 354px; bottom: 220px; width: 1px; background: var(--coal); }
+
+.book { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(220px, 25vw, 360px) minmax(0, 1fr); align-items: center; padding: 90px var(--gutter); }
+.book > i { width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--coal); justify-self: center; }
+.book > img { width: 100%; max-width: 420px; }
+.book > :first-child { justify-self: end; }
+.text { width: 100%; max-width: 430px; }
+.text h2 { margin-bottom: 22px; }
+.facts { margin-top: 14px; font-size: 19px; color: var(--slate); }
+.buys { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+.articles { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; width: min(1120px, 86vw); aspect-ratio: 1; margin: 90px auto 0; border-radius: 50%; background: var(--coal); color: var(--chalk); text-align: center; }
+.articles h2 { margin-bottom: 34px; }
+.articles ul { max-width: 86%; }
+.articles li { padding: 15px 0; }
+.articles h3 { font-size: 38px; }
+.articles h3 a { text-decoration-color: var(--slate); }
+.articles h3 a:hover { text-decoration-color: currentColor; }
+.articles p { margin-top: 4px; font-size: 19px; color: var(--fog); }
+.articles > a { margin-top: 34px; }
+
+/* The works are placed by percentage so the disc can shrink with the screen. */
+.art { position: relative; width: min(1360px, 94.4vw); aspect-ratio: 1; margin: 140px auto 0; border-radius: 50%; background: var(--mist-light); }
+.art h2 { position: absolute; top: 9.5%; left: 0; right: 0; text-align: center; }
+.art figure { position: absolute; }
+.art figure img { width: 100%; }
+.art figcaption { margin-top: 10px; font-size: 18px; color: var(--slate); }
+.art figure:nth-of-type(1) { left: 14.4%; top: 30.1%; width: 23.5%; }
+.art figure:nth-of-type(2) { left: 42.6%; top: 22.1%; width: 44.1%; }
+.art figure:nth-of-type(3) { left: 42.6%; top: 59.6%; width: 35.3%; }
+.art figure:nth-of-type(4) { left: 24.7%; top: 65.4%; width: 13.2%; }
+.art > a { position: absolute; top: 91.5%; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+
+/* The background hides the thread behind the photos. */
+.gallery { position: relative; margin-top: 140px; padding: 40px var(--gutter); background: var(--mist); }
+.gallery h2 { text-align: center; }
+.gallery > p { max-width: 620px; margin: 16px auto 36px; text-align: center; text-wrap: pretty; }
+
+.about { position: relative; margin-top: 140px; padding: 170px var(--gutter) 0; border-radius: 50% 50% 0 0 / 420px 420px 0 0; background: var(--coal); color: var(--chalk); text-align: center; }
+.face { width: 340px; height: 340px; margin: 0 auto 44px; border-radius: 50%; overflow: hidden; }
+.face img { width: 114.7%; max-width: none; margin: -5.3% 0 0 -10.6%; filter: grayscale(1); }
+.about p { max-width: 680px; margin: 22px auto 0; text-wrap: pretty; }
+
+@media (min-width: 1101px) {
+  .newest h2 { font-size: 104px; }
+}
+@media (min-width: 1101px) and (max-width: 1399px) {
+  .book > i { width: max(14px, calc(var(--dot) * 0.7)); height: max(14px, calc(var(--dot) * 0.7)); }
+  .flow h2 { font-size: 64px; }
+  .flow .newest h2 { font-size: 88px; }
+  .articles h3 { font-size: 32px; }
+  .articles li { padding: 10px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moon, .moon::after { transition: none; }
+}
+
+@media (max-width: 1100px) {
+  .hero { padding-top: 36px; padding-bottom: 40px; }
+  .hero h1 { font-size: 40px; }
+  .shelf { margin-top: 36px; }
+  .watermark { transform: translateY(-14px); }
+  .phases { --moon: 104px; flex-wrap: wrap; justify-content: center; gap: 28px 14px; padding-top: 16vw; }
+  .phases b { margin-top: 12px; font-size: 19px; }
+  .phases small { font-size: 16px; }
+  .flow h2 { font-size: 50px; }
+  .thread { display: none; }
+  .book { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-top: 44px; padding-bottom: 44px; justify-items: center; }
+  .book > i { order: -1; width: max(14px, calc(var(--dot) * 0.62)); height: max(14px, calc(var(--dot) * 0.62)); }
+  .book > img { max-width: 330px; }
+  .book > :first-child { justify-self: center; }
+  .text { order: 1; max-width: 342px; }
+  .articles { width: auto; aspect-ratio: auto; margin-top: 50px; padding: 110px 28px; border-radius: 50% / 9%; }
+  .articles ul { max-width: none; }
+  .articles h3 { font-size: 30px; }
+  .art { width: auto; aspect-ratio: auto; margin-top: 60px; padding: 110px 24px 120px; border-radius: 50% / 7%; }
+  .art h2 { position: static; }
+  .art figure:nth-of-type(n) { position: static; width: auto; margin-top: 36px; }
+  .art figure:nth-of-type(1), .art figure:nth-of-type(4) { padding-right: 22%; }
+  .art figure:nth-of-type(3) { padding-left: 14%; }
+  .art > a { position: static; display: flex; width: max-content; margin: 40px auto 0; transform: none; }
+  .gallery { margin-top: 60px; padding-top: 0; padding-bottom: 0; }
+  .gallery > p { margin: 14px auto 24px; }
+  .about { margin-top: 60px; padding-top: 90px; border-radius: 50% 50% 0 0 / 110px 110px 0 0; }
+  .face { width: 260px; height: 260px; }
+}
+
+/* Phones: two books a row, so the newest one, Nothing, closes the set on its own. */
+@media (max-width: 700px) {
+  .hero { padding-top: 64px; padding-bottom: 72px; }
+  .hero h1 { font-size: min(36px, 9.6vw); line-height: 1.2; }
+  .shelf { margin-top: 64px; }
+  .phases { --moon: min(132px, 36vw); gap: 52px 12px; padding-top: 17vw; }
+  .phases li { width: calc(50% - 6px); }
+  .phases a { width: 100%; }
+  .moon { margin: 0 auto; }
+  .phases b { margin-top: 18px; font-size: 20px; }
+  .phases small { margin-top: 4px; }
+  .book { gap: 40px; padding-top: 60px; padding-bottom: 60px; }
+  .articles { margin-top: 72px; }
+  .articles li { padding: 22px 0; }
+  .art { margin-top: 96px; }
+  .art figure:nth-of-type(n) { margin-top: 48px; }
+  .gallery, .about { margin-top: 96px; }
+}

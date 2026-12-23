@@ -1,0 +1,45 @@
+.top { position: relative; height: 800px; padding: 150px var(--gutter) 0; }
+.top h1 { font-size: min(150px, 10.4vw); letter-spacing: -0.02em; line-height: 1; }
+.top > p { width: 400px; max-width: 34vw; margin-top: 30px; }
+
+.lead { --d: min(740px, 51vw); position: absolute; right: -90px; top: 40px; display: flex; flex-direction: column; justify-content: center; width: var(--d); height: var(--d); padding: 0 calc(var(--d) * 0.23) 0 calc(var(--d) * 0.15); border-radius: 50%; background: var(--coal); color: var(--chalk); }
+.lead h2 { margin-bottom: 22px; font-size: calc(var(--d) * 0.092); }
+.lead a { text-decoration-color: var(--slate); }
+.lead a:hover { text-decoration-color: currentColor; }
+.lead small { margin-top: 22px; font-size: 19px; color: var(--fog); }
+
+.filters { display: flex; flex-wrap: wrap; gap: 6px 30px; padding: 70px var(--gutter) 30px; margin-left: 160px; }
+.filters button { min-height: 44px; border-bottom: 2px solid transparent; color: var(--slate); }
+.filters button:hover { color: var(--coal); }
+.filters button:active { opacity: 0.7; }
+.filters [aria-pressed="true"] { border-color: var(--coal); color: var(--coal); }
+
+/* Each row draws its own piece of the thread, so it always ends at the last dot. */
+.list { padding: 0 var(--gutter) 130px; }
+.list li { position: relative; display: grid; grid-template-columns: 120px 1.2fr 1fr 90px; gap: 0 40px; align-items: center; min-height: 148px; }
+.list li::before { content: ""; position: absolute; left: 60px; top: 0; bottom: 0; width: 1px; background: var(--coal); }
+.list li:last-child::before { bottom: 50%; }
+.list i { position: relative; width: var(--dot); height: var(--dot); border-radius: 50%; background: var(--coal); justify-self: center; }
+.list .ring { border: 2px solid var(--coal); background: var(--mist); }
+.list h2 { font-size: 42px; }
+.list a { text-decoration-color: color-mix(in srgb, var(--coal) 28%, transparent); }
+.list a:hover { text-decoration-color: currentColor; }
+.list p { font-size: 19px; color: var(--slate); }
+.list .length { text-align: right; color: var(--coal); }
+
+@media (max-width: 1100px) {
+  .top { height: auto; padding-top: 40px; }
+  .top h1 { font-size: 76px; }
+  .top > p { width: auto; max-width: none; margin-top: 16px; }
+  .lead { --d: 430px; position: relative; right: auto; top: auto; margin: 36px 0 0 -10px; padding: 0 84px 0 54px; }
+  .lead h2 { margin-bottom: 14px; font-size: 42px; }
+  .lead p { font-size: 19px; line-height: 1.4; }
+  .lead small { margin-top: 14px; font-size: 18px; }
+  .filters { gap: 4px 24px; margin-left: 0; padding-top: 44px; padding-bottom: 16px; }
+  .list { padding-bottom: 70px; }
+  .list li { grid-template-columns: 64px minmax(0, 1fr); gap: 6px 18px; min-height: 0; padding: 24px 0; }
+  .list li::before { left: 32px; }
+  .list i { grid-row: 1 / 4; }
+  .list h2 { font-size: 29px; }
+  .list .length { text-align: left; }
+}

@@ -1,0 +1,10 @@
+node_modules
+.next
+next-env.d.ts
+*.tsbuildinfo
+
+# Private: company papers and research notes. The GitHub repository is public.
+source-docs
+RESEARCH.md
+.claude/settings.local.json
+.env*
