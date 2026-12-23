@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Lato, Mukta } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { amazonAuthorPage } from "@/content/books";
-import { facebookPage } from "@/content/site";
+import { facebookPage, siteUrl } from "@/content/site";
 import { getBooks } from "@/lib/content";
 import { countWord } from "@/lib/format";
 import "./globals.css";
@@ -16,7 +16,20 @@ export const metadata: Metadata = {
   title: { default: "Deepak Kumar Saha, author and poet", template: "%s | Deepak Kumar Saha" },
   description:
     "Books, articles and paintings by Deepak Kumar Saha, author of Nothing, Reminder, My Shiva, Badal Aur Chhaya and It’s All in the Mind.",
+  openGraph: {
+    type: "website",
+    siteName: "Deepak Kumar Saha",
+    locale: "en_IN",
+    ...(siteUrl && {
+      url: "./",
+      images: [{ url: "/images/share.jpg", width: 1200, height: 630, alt: "Deepak Kumar Saha, author and poet, with his five books" }],
+    }),
+  },
+  twitter: { card: siteUrl ? "summary_large_image" : "summary" },
+  ...(siteUrl && { metadataBase: new URL(siteUrl), alternates: { canonical: "./" } }),
 };
+
+export const viewport: Viewport = { themeColor: "#dddfe1" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const books = await getBooks();

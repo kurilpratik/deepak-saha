@@ -5,6 +5,7 @@ import { Lato } from "next/font/google";
 import { ArticleLink } from "@/components/article-link";
 import { BuyLink } from "@/components/buy-link";
 import { Gallery } from "@/components/gallery";
+import { StructuredData } from "@/components/structured-data";
 import { getArticles, getBooks, getGalleryPictures, getHomeArtworks } from "@/lib/content";
 import { articleFacts, bookFacts } from "@/lib/format";
 import styles from "./home.module.css";
@@ -29,6 +30,7 @@ export default async function Home() {
 
   return (
     <>
+      <StructuredData books={books} />
       <section className={styles.hero}>
         <h1 data-motion="enter">
           A journey starts with “It’s All in the Mind”

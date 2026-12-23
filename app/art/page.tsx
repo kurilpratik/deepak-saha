@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const artworks = await getArtworks();
   return {
     title: "Art",
-    description: "Paintings by Deepak Kumar Saha.",
+    description: "Paintings by Deepak Kumar Saha, the author of Nothing, Reminder and My Shiva.",
     // Keeps stand-in pictures out of search results.
     robots: artworks.some((a) => a.demo) ? { index: false } : undefined,
   };

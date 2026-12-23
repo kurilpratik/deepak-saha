@@ -1,0 +1,34 @@
+name: Build HTML
+
+# A merged pull request is also a push to main.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: html
+  cancel-in-progress: true
+
+jobs:
+  html:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run html
+      - uses: actions/upload-artifact@v7
+        with:
+          name: html
+          path: html/
+          include-hidden-files: true # .htaccess
+          if-no-files-found: error
+          retention-days: 90

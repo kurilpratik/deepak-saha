@@ -1,1 +1,7 @@
 export const facebookPage = "https://www.facebook.com/ClubShiva";
+
+/**
+ * The site's own address, such as "https://example.com". While it is empty, the parts of
+ * SEO that need a full address (sitemap, canonical links, share picture) are left out.
+ */
+export const siteUrl: string = "";

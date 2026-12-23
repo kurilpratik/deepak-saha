@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "html": "node scripts/build-html.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",
