@@ -9,6 +9,9 @@ const photo = (file: string, width: number, height: number, title: string, alt: 
   height,
 });
 
+export const galleryIntro =
+  "Reminder was launched on 8 May 2026 at the Maa exhibition, in the Art Exhibition Hall of Gandhi Smriti and Darshan Samiti, New Delhi.";
+
 /** Launch of Reminder, 8 May 2026. Shown in this order, rows fill up by themselves. */
 export const galleryPictures: Picture[] = [
   photo("stage-presentation.webp", 1280, 591, "Presenting Reminder on stage", "Deepak hands a copy of Reminder to a guest on stage as the other guests look on"),
@@ -26,4 +29,16 @@ export const galleryPictures: Picture[] = [
   photo("author-at-stand.webp", 1200, 1600, "Deepak at the stand", "Deepak stands beside the copies of Reminder and the banner"),
   photo("book-table.webp", 1200, 1600, "Copies and bookmarks", "Two copies of Reminder and fanned-out bookmarks on a white stand"),
   photo("hall-before.webp", 1600, 1200, "The hall before the opening", "The empty hall with the stage at the back and the book stand in front"),
+];
+
+/** The pictures on the home page, in this order. The Gallery page shows them all. */
+export const homeGalleryIds = [
+  "stage-presentation.webp",
+  "audience.webp",
+  "author-interview.webp",
+  "outside-venue.webp",
+  "guest-with-author.webp",
+  "exhibition-hall.webp",
+  "two-guests-with-author.jpg",
+  "guest-at-table.webp",
 ];

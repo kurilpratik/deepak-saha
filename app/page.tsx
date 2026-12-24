@@ -6,7 +6,8 @@ import { ArticleLink } from "@/components/article-link";
 import { BuyLink } from "@/components/buy-link";
 import { Gallery } from "@/components/gallery";
 import { StructuredData } from "@/components/structured-data";
-import { getArticles, getBooks, getGalleryPictures, getHomeArtworks } from "@/lib/content";
+import { galleryIntro } from "@/content/gallery";
+import { getArticles, getBooks, getHomeArtworks, getHomeGalleryPictures } from "@/lib/content";
 import { articleFacts, bookFacts } from "@/lib/format";
 import styles from "./home.module.css";
 
@@ -24,7 +25,7 @@ export default async function Home() {
     getBooks(),
     getArticles(),
     getHomeArtworks(),
-    getGalleryPictures(),
+    getHomeGalleryPictures(),
   ]);
   const oldestFirst = books.slice(0, phases.length).reverse();
 
@@ -153,11 +154,11 @@ export default async function Home() {
 
         <section className={styles.gallery} id="gallery">
           <h2>Gallery</h2>
-          <p>
-            Reminder was launched on 8 May 2026 at the Maa exhibition, in the Art Exhibition Hall of Gandhi Smriti and
-            Darshan Samiti, New Delhi.
-          </p>
+          <p>{galleryIntro}</p>
           <Gallery pictures={photos} />
+          <Link className="button" href="/gallery">
+            View all pictures
+          </Link>
         </section>
 
         <section className={styles.about} id="about">

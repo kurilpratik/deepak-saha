@@ -58,9 +58,10 @@
 /* The background hides the thread behind the photos. */
 .gallery { position: relative; margin-top: 140px; padding: 40px var(--gutter); background: var(--mist); }
 .gallery h2 { text-align: center; }
+.gallery > a { display: flex; width: max-content; margin: 40px auto 0; }
 .gallery > p { max-width: 620px; margin: 16px auto 36px; text-align: center; text-wrap: pretty; }
 
-.about { position: relative; margin-top: 140px; padding: 170px var(--gutter) 0; border-radius: 50% 50% 0 0 / 420px 420px 0 0; background: var(--coal); color: var(--chalk); text-align: center; }
+.about { position: relative; margin-top: 140px; padding: 170px var(--gutter) 0; border-radius: 50vw 50vw 0 0; background: var(--coal); color: var(--chalk); text-align: center; }
 .face { width: 340px; height: 340px; margin: 0 auto 44px; border-radius: 50%; overflow: hidden; }
 .face img { width: 114.7%; max-width: none; margin: -5.3% 0 0 -10.6%; filter: grayscale(1); }
 .about p { max-width: 680px; margin: 22px auto 0; text-wrap: pretty; }
@@ -106,7 +107,7 @@
   .art > a { position: static; display: flex; width: max-content; margin: 40px auto 0; transform: none; }
   .gallery { margin-top: 60px; padding-top: 0; padding-bottom: 0; }
   .gallery > p { margin: 14px auto 24px; }
-  .about { margin-top: 60px; padding-top: 90px; border-radius: 50% 50% 0 0 / 110px 110px 0 0; }
+  .about { margin-top: 60px; padding-top: 90px; }
   .face { width: 260px; height: 260px; }
 }
 

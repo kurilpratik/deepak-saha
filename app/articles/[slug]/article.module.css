@@ -8,8 +8,11 @@
 .moon { position: sticky; top: 90px; align-self: start; justify-self: center; width: 104px; height: 104px; border: 1px solid var(--coal); border-radius: 50%; overflow: hidden; }
 .moon::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; background: var(--coal); transform: translateX(calc((var(--read, 0.14) - 1) * 102%)); }
 
-.text p, .text h2 { max-width: 680px; }
-.text p { margin-bottom: 32px; font-size: 26px; line-height: 1.6; text-wrap: pretty; }
+.text p, .text h2, .text ul { max-width: 680px; }
+.text p, .text ul { margin-bottom: 32px; font-size: 26px; line-height: 1.6; text-wrap: pretty; }
+.text p { white-space: pre-line; }
+.text ul { padding-left: 1.2em; list-style: disc; }
+.text li + li { margin-top: 8px; }
 .text h2 { margin: 64px 0 24px; font-size: 48px; }
 .text .back { margin: 36px 0 130px; }
 
@@ -21,7 +24,7 @@
   .title small { margin-top: 14px; }
   .read { display: block; }
   .moon { display: none; }
-  .text p { margin-bottom: 26px; font-size: 22px; }
+  .text p, .text ul { margin-bottom: 26px; font-size: 22px; }
   .text h2 { margin: 44px 0 18px; font-size: 36px; }
   .text .back { margin: 20px 0 80px; }
 }

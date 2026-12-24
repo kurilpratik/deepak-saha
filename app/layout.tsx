@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Lato, Mukta } from "next/font/google";
 import { SiteHeader } from "@/components/site-header";
 import { amazonAuthorPage } from "@/content/books";
-import { facebookPage, siteUrl } from "@/content/site";
+import { email, facebookPage, siteUrl } from "@/content/site";
 import { getBooks } from "@/lib/content";
 import { countWord } from "@/lib/format";
 import "./globals.css";
@@ -40,13 +40,14 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main>{children}</main>
         <footer className="site-footer">
           <p>© 2026 Deepak Kumar Saha</p>
-          <nav aria-label="Elsewhere">
+          <nav aria-label="Contact and links">
             <a href={amazonAuthorPage} target="_blank" rel="noopener noreferrer">
               All {countWord(books.length)} books on Amazon
             </a>
             <a href={facebookPage} target="_blank" rel="noopener noreferrer">
               Club Shiva on Facebook
             </a>
+            <a href={`mailto:${email}`}>{email}</a>
           </nav>
         </footer>
       </body>

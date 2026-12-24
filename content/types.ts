@@ -16,21 +16,19 @@ export type Book = {
 
 export type Topic = "mind" | "faith" | "poetry" | "interviews";
 
-export type Block = { type: "p" | "h2"; text: string };
+/** A line break (\n) inside a paragraph's text shows as a line break on the page. */
+export type Block = { type: "p" | "h2"; text: string } | { type: "ul"; items: string[] };
 
 type ArticleBase = {
   title: string;
   summary: string;
   topic: Topic;
   onHome?: boolean;
-  demo?: boolean;
 };
 
 export type WrittenArticle = ArticleBase & {
   kind: "written";
   slug: string;
-  /** Reading time. Also sets the size of the dot on the Articles page. */
-  minutes: number;
   /** The large circle at the top of the Articles page. One article at most. */
   featured?: boolean;
   body: Block[];

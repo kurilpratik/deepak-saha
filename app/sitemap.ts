@@ -12,7 +12,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/",
     "/articles/",
     ...(artworks.some((a) => a.demo) ? [] : ["/art/"]),
-    ...articles.filter((a) => !a.demo).map((a) => `/articles/${a.slug}/`),
+    "/gallery/",
+    ...articles.map((a) => `/articles/${a.slug}/`),
   ];
   return paths.map((path) => ({ url: `${siteUrl}${path}` }));
 }

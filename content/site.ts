@@ -1,4 +1,5 @@
 export const facebookPage = "https://www.facebook.com/ClubShiva";
+export const email = "dksenvisage09@gmail.com";
 
 /**
  * The site's own address, such as "https://example.com". While it is empty, the parts of

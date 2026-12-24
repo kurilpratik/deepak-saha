@@ -17,8 +17,6 @@ export async function generateMetadata({ params }: PageProps<"/articles/[slug]">
   return {
     title: article.title,
     description: article.summary,
-    // Keeps stand-in text out of search results.
-    robots: article.demo ? { index: false } : undefined,
   };
 }
 
@@ -37,9 +35,19 @@ export default async function ArticlePage({ params }: PageProps<"/articles/[slug
           </small>
         </div>
         <ReadingMoon>
-          {article.body.map((block, i) =>
-            block.type === "h2" ? <h2 key={i}>{block.text}</h2> : <p key={i}>{block.text}</p>,
-          )}
+          {article.body.map((block, i) => {
+            if (block.type === "h2") return <h2 key={i}>{block.text}</h2>;
+            if (block.type === "ul") {
+              return (
+                <ul key={i}>
+                  {block.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              );
+            }
+            return <p key={i}>{block.text}</p>;
+          })}
           <Link className={`button ${styles.back}`} href="/articles">
             Read all articles
           </Link>
